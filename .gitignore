@@ -32,3 +32,5 @@ latex_report/*.fdb_latexmk
 # OS files
 .DS_Store
 Thumbs.db
+latex_report/*.nav
+latex_report/*.snm
