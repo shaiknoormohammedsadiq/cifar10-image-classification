@@ -1,0 +1,37 @@
+dataset: CIFAR-10
+train_samples: 45000
+val_samples: 5000
+test_samples: 10000
+num_classes: 10
+class_names: ['airplane', 'automobile', 'bird', 'cat', 'deer', 'dog', 'frog', 'horse', 'ship', 'truck']
+batch_size: 64
+epochs_trained: 40
+test_loss: 0.5141019225120544
+test_accuracy: 0.82669997215271
+macro_precision: 0.8285131395969824
+macro_recall: 0.8267
+macro_f1: 0.8240506433454092
+
+per_class_accuracy:
+  airplane: 0.839
+  automobile: 0.945
+  bird: 0.684
+  cat: 0.626
+  deer: 0.815
+  dog: 0.699
+  frog: 0.943
+  horse: 0.901
+  ship: 0.906
+  truck: 0.909
+
+top_confused_pairs:
+  {'true': 'dog', 'predicted': 'cat', 'count': 120}
+  {'true': 'cat', 'predicted': 'frog', 'count': 117}
+  {'true': 'cat', 'predicted': 'dog', 'count': 100}
+  {'true': 'bird', 'predicted': 'frog', 'count': 98}
+  {'true': 'deer', 'predicted': 'frog', 'count': 86}
+  {'true': 'dog', 'predicted': 'horse', 'count': 65}
+  {'true': 'bird', 'predicted': 'airplane', 'count': 59}
+  {'true': 'bird', 'predicted': 'deer', 'count': 57}
+  {'true': 'truck', 'predicted': 'automobile', 'count': 52}
+  {'true': 'cat', 'predicted': 'deer', 'count': 47}

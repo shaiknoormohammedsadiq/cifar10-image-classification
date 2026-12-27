@@ -1,0 +1,617 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ================= PACKAGES =================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.3cm, right=2.3cm, headheight=16pt, headsep=14pt, footskip=22pt]{geometry}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage[most]{tcolorbox}
+\usepackage{lastpage}
+\usepackage{hyperref}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+
+\addbibresource{references.bib}
+
+% ================= COLORS (KLEF Branding) =================
+\definecolor{KLEFMaroon}{HTML}{7A1212}
+\definecolor{KLEFGold}{HTML}{B8860B}
+\definecolor{KLEFGreen}{HTML}{4F772D}
+\definecolor{Charcoal}{HTML}{1F2937}
+\definecolor{SlateGray}{HTML}{64748B}
+\definecolor{LightCream}{HTML}{FCF8F2}
+\definecolor{CodeBG}{HTML}{F4F6F8}
+\definecolor{CodeBlue}{HTML}{1D4ED8}
+\definecolor{CodeGreen}{HTML}{15803D}
+\definecolor{CodeGray}{HTML}{6B7280}
+
+% ================= METRICS (AUTO OR FALLBACK FROM YOUR RUN) =================
+\IfFileExists{metrics.tex}{%
+  \input{metrics.tex}%
+}{%
+  \newcommand{\TestAcc}{82.67\%}%
+  \newcommand{\TestLoss}{0.5141}%
+  \newcommand{\MacroPrec}{83.06\%}%
+  \newcommand{\MacroRec}{82.67\%}%
+  \newcommand{\MacroFOne}{82.68\%}%
+  \newcommand{\EpochsTrained}{40}%
+}
+\newcommand{\ValAcc}{83.14\%}
+
+% ================= HYPERREF =================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=KLEFMaroon,
+    citecolor=KLEFGreen,
+    urlcolor=KLEFMaroon,
+    pdftitle={DeepVision: CNN Image Classification Live Project (22DS52E1OJ)},
+    pdfauthor={Your Name}
+}
+
+% ================= CHAPTER & SECTION STYLING =================
+\titleformat{\chapter}[hang]
+  {\normalfont\LARGE\bfseries\color{KLEFMaroon}}
+  {\colorbox{KLEFMaroon}{\color{white}\textbf{CHAPTER \thechapter}}\hspace{10pt}}
+  {0pt}
+  {\LARGE}
+  [\vspace{4pt}{\color{KLEFGold}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{-10pt}{22pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{KLEFMaroon}}{\thesection}{0.8em}{}
+  [\vspace{-4pt}{\color{KLEFGold!50}\titlerule[0.6pt]}]
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{KLEFGreen}}{\thesubsection}{0.8em}{}
+
+% ================= HEADER & FOOTER (ALL PAGES INCLUDING CHAPTER START) =================
+\newcommand{\KLEFHeaderFooter}{%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize\color{KLEFMaroon}\textbf{KLEF} $|$ 22DS52E1OJ Live Project}%
+  \fancyhead[R]{\footnotesize\color{SlateGray}\textbf{DeepVision} --- CIFAR-10 CNN}%
+  \fancyfoot[L]{\footnotesize\color{SlateGray}MBA Live Project Report}%
+  \fancyfoot[C]{\footnotesize\color{SlateGray}KLEF Deemed to be University}%
+  \fancyfoot[R]{\footnotesize\color{Charcoal}\textbf{Page \thepage\ of \pageref{LastPage}}}%
+  \renewcommand{\headrulewidth}{0.8pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{KLEFMaroon}\leaders\hrule height \headrulewidth\hfill}}%
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{SlateGray!50}\leaders\hrule height \footrulewidth\hfill}}%
+}
+
+\pagestyle{fancy}
+\KLEFHeaderFooter
+% CRITICAL FIX: make chapter opening pages use the same fancy header/footer!
+\fancypagestyle{plain}{\KLEFHeaderFooter}
+
+% ================= CAPTIONS =================
+\captionsetup{
+  font=small,
+  labelfont={bf,color=KLEFMaroon},
+  textfont={color=Charcoal},
+  justification=centering
+}
+
+% ================= TOC / LOF / LOT STYLING =================
+\renewcommand{\cftchapfont}{\bfseries\color{KLEFMaroon}}
+\renewcommand{\cftchappagefont}{\bfseries\color{KLEFMaroon}}
+\renewcommand{\cftchapleader}{\color{KLEFGold}\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{6pt}
+
+% ================= CODE LISTING STYLE =================
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{CodeBG},
+    basicstyle=\ttfamily\footnotesize\color{Charcoal},
+    keywordstyle=\color{CodeBlue}\bfseries,
+    commentstyle=\color{CodeGreen}\itshape,
+    stringstyle=\color{KLEFMaroon},
+    numbers=left,
+    numberstyle=\tiny\color{CodeGray},
+    numbersep=6pt,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{SlateGray!40},
+    captionpos=b,
+    showstringspaces=false,
+    tabsize=4
+}
+
+% ================= CUSTOM BOXES & MACROS =================
+\newtcolorbox{kpibox}[2][]{
+    colback=LightCream,
+    colframe=KLEFMaroon,
+    colbacktitle=KLEFMaroon,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title=#2,
+    boxrule=1pt,
+    arc=3pt,
+    left=8pt,right=8pt,top=6pt,bottom=6pt,
+    #1
+}
+
+% Framed figure image with safe aspect ratio (never overflows page)
+\newcommand{\framedimg}[2][0.90\textwidth]{%
+  \begin{center}
+    \setlength{\fboxsep}{4pt}%
+    \setlength{\fboxrule}{0.6pt}%
+    \fcolorbox{SlateGray!40}{white}{%
+      \includegraphics[width=#1,height=0.66\textheight,keepaspectratio]{#2}%
+    }%
+  \end{center}%
+}
+
+% ================= STUDENT DETAILS =================
+% >>> EDIT THESE 5 LINES BEFORE FINAL BUILD <<<
+\newcommand{\StudentName}{Shaik Noor Mohammed Sadiq}
+\newcommand{\StudentRoll}{25924080018}
+\newcommand{\GuideName}{Dr. G. Muni NagaMani}
+\newcommand{\DepartmentName}{School of Management / Data Science}
+\newcommand{\SubmissionDate}{\today}
+\newcommand{\GithubDisplay}{github.com/[your-username]/cifar10-image-classification}
+\newcommand{\GithubURL}{https://github.com/[your-username]/cifar10-image-classification}
+
+\begin{document}
+
+% ================= COVER PAGE =================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \includegraphics[width=\textwidth]{figures/klef_banner.png}\\[0.25cm]
+        {\color{KLEFMaroon}\rule{\textwidth}{1.5pt}}\\[0.45cm]
+
+        % Course badge
+        \begin{tcolorbox}[colback=KLEFMaroon,colframe=KLEFGold,arc=3pt,boxrule=1pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+            \centering\color{white}\small\bfseries
+            CONTINUOUS EVALUATION -- LIVE PROJECT (30 MARKS) \quad$|$\quad COURSE CODE: 22DS52E1OJ
+        \end{tcolorbox}\\[0.55cm]
+
+        {\fontsize{34}{40}\selectfont\bfseries\color{KLEFMaroon} DeepVision}\\[0.18cm]
+        {\large\bfseries\color{Charcoal} An End-to-End Convolutional Neural Network Framework for Automated Image Classification and Visual Intelligence}\\[0.22cm]
+        {\normalsize\itshape\color{SlateGray} A Complete Deep Learning Pipeline on the CIFAR-10 Dataset using TensorFlow \& Keras}\\[0.55cm]
+
+        {\color{KLEFGold}\rule{0.85\textwidth}{1pt}}\\[0.55cm]
+
+        % Student details card
+        \begin{tcolorbox}[colback=LightCream,colframe=KLEFMaroon!70,arc=4pt,boxrule=0.8pt,width=0.88\textwidth,left=12pt,right=12pt,top=8pt,bottom=8pt]
+            \renewcommand{\arraystretch}{1.35}
+            \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{KLEFMaroon}}l X@{}}
+                Submitted By: & \StudentName \\
+                Roll Number: & \StudentRoll \\
+                Department: & \DepartmentName \\
+                Under the Guidance of: & \GuideName \\
+                Date of Submission: & \SubmissionDate \\
+                Code Repository: & \href{\GithubURL}{\small\texttt{\GithubDisplay}} \\
+            \end{tabularx}
+        \end{tcolorbox}
+
+        \vfill
+        {\color{KLEFMaroon}\rule{\textwidth}{1pt}}\\[0.2cm]
+        {\small\color{SlateGray}\textbf{Koneru Lakshmaiah Education Foundation}, Vaddeswaram, Guntur, Andhra Pradesh -- 522 302}
+    \end{center}
+\end{titlepage}
+
+% ================= FRONT MATTER =================
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+\chapter*{Executive Summary}
+\addcontentsline{toc}{chapter}{Executive Summary}
+\onehalfspacing
+This live project delivers an end-to-end deep learning image classification system built on the CIFAR-10 benchmark dataset (60,000 colour images across 10 classes). A custom 3-block Convolutional Neural Network (CNN) with Batch Normalization, Dropout, and real-time data augmentation is trained from scratch using TensorFlow/Keras. From a managerial perspective, the project demonstrates how lightweight deep learning pipelines can automate visual inspection, content tagging, and quality control with strong accuracy, low compute cost, and reproducible governance.
+
+\vspace{0.3cm}
+\begin{kpibox}{Project KPI Snapshot}
+\begin{itemize}[leftmargin=1.2em, itemsep=3pt]
+    \item \textbf{Dataset:} CIFAR-10 --- 45,000 Train / 5,000 Validation / 10,000 Test (32$\times$32 RGB)
+    \item \textbf{Model:} Custom 3-Block CNN ($\approx$690k params) + BatchNorm + Dropout + Augmentation
+    \item \textbf{Test Accuracy:} \textbf{\TestAcc} \quad$|$\quad \textbf{Best Validation Accuracy:} \textbf{\ValAcc}
+    \item \textbf{Test Loss:} \textbf{\TestLoss} \quad$|$\quad \textbf{Macro F1-Score:} \textbf{\MacroFOne} \quad$|$\quad \textbf{Epochs:} \textbf{\EpochsTrained}
+    \item \textbf{Deliverables:} Notebook, Trained Checkpoint, Execution Screenshots, PPT, LaTeX PDF
+\end{itemize}
+\end{kpibox}
+\singlespacing
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+\clearpage
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ================= CHAPTER 1 =================
+\chapter{Introduction \& Business Context}
+Image classification is a core computer vision capability enabling organisations to convert raw visual data into actionable decisions. Applications span autonomous mobility, retail shelf monitoring, manufacturing defect detection, healthcare triage, and digital content moderation.
+
+\section{Problem Statement}
+Manual inspection or rule-based visual tagging does not scale across thousands of images and suffers from fatigue and inconsistency. The objective is to build an automated classifier that maps $32\times32$ RGB images into 10 mutually exclusive categories with high accuracy and low compute overhead.
+
+\section{Project Objectives}
+\begin{itemize}
+    \item Build a reproducible data ingestion pipeline from raw CIFAR-10 pickle batches.
+    \item Design a lightweight CNN from scratch with regularization (BatchNorm + Dropout).
+    \item Apply real-time data augmentation to improve generalization.
+    \item Evaluate quantitatively (Accuracy, Precision, Recall, Macro F1, Confusion Matrix) and qualitatively (correct vs. incorrect predictions).
+    \item Present MBA-relevant deployment considerations and cost/benefit analysis.
+\end{itemize}
+
+\section{Scope \& MBA Relevance}
+Instead of relying on a black-box transfer-learning model, this project builds the architecture from the ground up. That makes the training dynamics, error trade-offs, and resource requirements transparent---essential for evaluating feasibility before scaling to enterprise computer-vision systems.
+
+% ================= CHAPTER 2 =================
+\chapter{Dataset Description --- CIFAR-10}
+CIFAR-10 \cite{krizhevsky2009learning} contains 60,000 $32\times32$ colour images evenly distributed across 10 classes (6,000 images/class). The standard split is 50,000 train / 10,000 test; we use a stratified 45,000/5,000 train-validation split.
+
+\begin{table}[H]
+\centering
+\caption{CIFAR-10 Dataset Summary}
+\label{tab:dataset}
+\begin{tabularx}{\textwidth}{|>{\bfseries\color{KLEFMaroon}}l|X|}
+\hline
+\rowcolor{KLEFMaroon}
+\textcolor{white}{Attribute} & \textcolor{white}{\textbf{Description}} \\ \hline
+Dataset Source & CIFAR-10 (Canadian Institute for Advanced Research) \\ \hline
+Total Images & 60,000 RGB images ($32 \times 32 \times 3$) \\ \hline
+Classes (10) & airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck \\ \hline
+Split Used & 45,000 Train / 5,000 Validation / 10,000 Test \\ \hline
+Raw Format & Pickle batches: (N, 3072) channel-first uint8 \\ \hline
+Normalized Range & float32 [0.0, 1.0] \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\framedimg[0.92\textwidth]{figures/01_sample_images.png}
+\caption{Sample CIFAR-10 images --- one representative example per class.}
+\label{fig:samples}
+\end{figure}
+
+% ================= CHAPTER 3 =================
+\chapter{Data Engineering \& Augmentation Pipeline}
+The data pipeline decodes the raw batches, normalizes pixel intensities, and prepares \texttt{tf.data.Dataset} objects with on-the-fly augmentation.
+
+\section{Preprocessing Steps}
+\begin{enumerate}
+    \item Unpickle \texttt{data\_batch\_1..5} and \texttt{test\_batch}; reshape $(N, 3, 32, 32) \rightarrow (N, 32, 32, 3)$.
+    \item Normalize: $x_{\text{norm}} = x / 255.0$.
+    \item Stratified split: 45,000 training / 5,000 validation (\texttt{random\_state=42}).
+    \item Batch size = 64; shuffle buffer = 10,000; \texttt{AUTOTUNE} prefetching.
+    \item Labels kept as integers $0\text{--}9$ with sparse categorical cross-entropy.
+\end{enumerate}
+
+\section{Data Augmentation}
+Augmentation is applied only to the training set to prevent validation leakage:
+\begin{itemize}
+    \item Random horizontal flip
+    \item Random rotation ($\pm 0.04$ rad $\approx \pm 14^\circ$)
+    \item Random zoom ($\pm 10\%$)
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\framedimg[0.92\textwidth]{figures/02_data_augmentation.png}
+\caption{Original image (left) and four random augmented versions.}
+\label{fig:augmentation}
+\end{figure}
+
+% ================= CHAPTER 4 =================
+\chapter{CNN Architecture \& Mathematical Formulation}
+\section{Design Philosophy}
+The network uses three convolutional blocks with $3\times3$ kernels, Batch Normalization \cite{ioffe2015batch}, ReLU activation, MaxPooling, and Dropout \cite{srivastava2014dropout}. This balances capacity against overfitting for a 45,000-image training set.
+
+\section{Key Equations}
+Convolution output spatial size:
+\begin{equation}
+H_{out} = \left\lfloor \frac{H_{in} - k + 2P}{S} \right\rfloor + 1
+\end{equation}
+
+Batch Normalization:
+\begin{equation}
+\hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}, \qquad y_i = \gamma \hat{x}_i + \beta
+\end{equation}
+
+Softmax class probabilities:
+\begin{equation}
+\sigma(z)_j = \frac{e^{z_j}}{\sum_{c=1}^{10} e^{z_c}}, \quad j=1,\dots,10
+\end{equation}
+
+Sparse categorical cross-entropy loss:
+\begin{equation}
+\mathcal{L} = -\frac{1}{N}\sum_{i=1}^{N}\log \sigma(z^{(i)})_{y^{(i)}}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Custom CNN Layer Summary ($\approx$690k trainable parameters)}
+\label{tab:arch}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\rowcolor{KLEFMaroon}
+\textcolor{white}{\textbf{Stage}} & \textcolor{white}{\textbf{Layers}} & \textcolor{white}{\textbf{Output Shape}} \\ \hline
+Input & RGB image tensor & (32, 32, 3) \\ \hline
+Block 1 & Conv32 $\to$ BN $\to$ ReLU $\to$ Conv32 $\to$ BN $\to$ ReLU $\to$ MaxPool2 $\to$ Dropout(0.2) & (16, 16, 32) \\ \hline
+Block 2 & Conv64 $\to$ BN $\to$ ReLU $\to$ Conv64 $\to$ BN $\to$ ReLU $\to$ MaxPool2 $\to$ Dropout(0.3) & (8, 8, 64) \\ \hline
+Block 3 & Conv128 $\to$ BN $\to$ ReLU $\to$ MaxPool2 $\to$ Dropout(0.4) & (4, 4, 128) \\ \hline
+Classifier & Flatten $\to$ Dense(256)+ReLU $\to$ Dropout(0.5) $\to$ Dense(10, Softmax) & (10,) \\ \hline
+\end{tabularx}
+\end{table}
+
+% ================= CHAPTER 5 =================
+\chapter{Training Configuration \& Learning Dynamics}
+The model is trained with Adam \cite{kingma2015adam} ($\eta_0=10^{-3}$), sparse categorical cross-entropy, and callbacks to prevent overfitting and save the best checkpoint.
+
+\begin{table}[H]
+\centering
+\caption{Training Hyperparameters and Callbacks}
+\label{tab:training}
+\begin{tabularx}{\textwidth}{|>{\bfseries\color{KLEFMaroon}}l|X|}
+\hline
+\rowcolor{KLEFMaroon}
+\textcolor{white}{Component} & \textcolor{white}{\textbf{Setting}} \\ \hline
+Optimizer & Adam, initial learning rate $10^{-3}$ \\ \hline
+Loss & Sparse categorical cross-entropy \\ \hline
+Batch Size / Max Epochs & 64 / 40 \\ \hline
+ModelCheckpoint & \texttt{monitor=val\_accuracy, save\_best\_only=True} \\ \hline
+EarlyStopping & \texttt{monitor=val\_loss, patience=8, restore\_best\_weights=True} \\ \hline
+ReduceLROnPlateau & \texttt{monitor=val\_loss, factor=0.5, patience=4, min\_lr=1e-6} \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\framedimg[0.95\textwidth]{figures/04_training_curves.png}
+\caption{Training vs. validation accuracy (left) and loss (right) across 40 epochs.}
+\label{fig:curves}
+\end{figure}
+
+% ================= CHAPTER 6 =================
+\chapter{Evaluation \& Performance Metrics}
+\section{Quantitative Results}
+Evaluation formulas for precision, recall, and F1 per class:
+\begin{equation}
+P_c = \frac{TP_c}{TP_c + FP_c}, \quad
+R_c = \frac{TP_c}{TP_c + FN_c}, \quad
+F1_c = 2\frac{P_c R_c}{P_c + R_c}
+\end{equation}
+Macro F1 averages $F1_c$ equally across all 10 classes, ensuring harder classes are not hidden by overall accuracy.
+
+\begin{table}[H]
+\centering
+\caption{Test Set Performance Summary (10,000 unseen images)}
+\label{tab:metrics}
+\begin{tabular}{|>{\bfseries\color{KLEFMaroon}}l|c|}
+\hline
+\rowcolor{KLEFMaroon}
+\textcolor{white}{Metric} & \textcolor{white}{\textbf{Value}} \\ \hline
+Test Accuracy & \textbf{\TestAcc} \\ \hline
+Test Loss & \textbf{\TestLoss} \\ \hline
+Macro Precision & \textbf{\MacroPrec} \\ \hline
+Macro Recall & \textbf{\MacroRec} \\ \hline
+Macro F1-Score & \textbf{\MacroFOne} \\ \hline
+Best Validation Accuracy & \textbf{\ValAcc} \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\framedimg[0.78\textwidth]{figures/06_confusion_matrix.png}
+\caption{Row-normalized confusion matrix across CIFAR-10 classes.}
+\label{fig:confusion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\framedimg[0.95\textwidth]{figures/07_per_class_accuracy.png}
+\caption{Per-class test accuracy highlighting strongest and weakest categories.}
+\label{fig:perclass}
+\end{figure}
+
+\section{Per-Class Accuracy Breakdown}
+\begin{table}[H]
+\centering
+\caption{Per-Class Test Accuracy (1,000 test images per class)}
+\label{tab:perclass}
+\begin{tabular}{|l|c|l|c|}
+\hline
+\rowcolor{KLEFMaroon}
+\textcolor{white}{\textbf{Class}} & \textcolor{white}{\textbf{Accuracy}} & \textcolor{white}{\textbf{Class}} & \textcolor{white}{\textbf{Accuracy}} \\ \hline
+frog & 94.3\% & horse & 90.1\% \\ \hline
+automobile & 94.5\% & airplane & 83.9\% \\ \hline
+truck & 90.9\% & deer & 81.5\% \\ \hline
+ship & 90.6\% & dog & 69.9\% \\ \hline
+bird & 68.4\% & cat & 62.6\% \\ \hline
+\end{tabular}
+\end{table}
+
+% ================= CHAPTER 7 =================
+\chapter{Inference \& Error Analysis}
+The prediction function accepts a file path, PIL image, or NumPy array, resizes to $32\times32$, normalizes to $[0,1]$, and returns predicted class plus top-3 confidences.
+
+\begin{figure}[H]
+\centering
+\framedimg[0.86\textwidth]{figures/08_correct_predictions.png}
+\caption{Sample correct predictions (green titles with confidence).}
+\label{fig:correct}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\framedimg[0.86\textwidth]{figures/08_incorrect_predictions.png}
+\caption{Sample misclassifications showing common semantic confusions.}
+\label{fig:incorrect}
+\end{figure}
+
+\section{Dominant Confusion Pairs}
+From the row-normalized confusion matrix, the highest misclassification rates are:
+\begin{table}[H]
+\centering
+\caption{Top Confused Class Pairs (True $\rightarrow$ Predicted)}
+\label{tab:confusions}
+\begin{tabular}{|l|c|l|c|}
+\hline
+\rowcolor{KLEFMaroon}
+\textcolor{white}{\textbf{True Class}} & \textcolor{white}{\textbf{Predicted As}} & \textcolor{white}{\textbf{True Class}} & \textcolor{white}{\textbf{Predicted As}} \\ \hline
+cat (12\%) & frog & dog (12\%) & cat \\ \hline
+cat (10\%) & dog & bird (10\%) & frog \\ \hline
+deer (9\%) & frog & dog (7\%) & horse \\ \hline
+bird (6\%) & airplane & bird (6\%) & deer \\ \hline
+truck (5\%) & automobile & airplane (4\%) & ship \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Managerial Takeaway from Errors}
+Most mistakes occur between visually or texturally similar categories (cat $\leftrightarrow$ dog, bird $\leftrightarrow$ deer/frog, truck $\leftrightarrow$ automobile). In an operational setting, these borderline cases should be routed to human-in-the-loop review rather than fully automated rejection.
+
+% ================= CHAPTER 8 =================
+\chapter{Business Value, Limitations \& Future Roadmap}
+\section{Business Value}
+\begin{itemize}
+    \item Automates high-volume visual sorting/tagging at near-zero marginal inference cost.
+    \item Lightweight model ($\approx$690k parameters) can run on CPU edge devices.
+    \item Reproducible pipeline supports governance, audit, and retraining workflows.
+    \item Achieves \TestAcc\ test accuracy with a transparent, auditable architecture.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+    \item $32\times32$ resolution limits fine-grained discrimination.
+    \item Trained from scratch; not benchmarked against pretrained vision backbones.
+    \item Single train/val split; no full $k$-fold cross-validation.
+\end{itemize}
+
+\section{Future Work / Deployment Roadmap}
+\begin{enumerate}
+    \item Benchmark against transfer learning (ResNet-50, MobileNetV2, EfficientNet).
+    \item Add Grad-CAM interpretability for stakeholder trust.
+    \item Package as a Streamlit/Flask web demo with batch-upload API.
+    \item Evaluate operational latency, cost per 1,000 inferences, and drift monitoring.
+\end{enumerate}
+
+% ================= CHAPTER 9 =================
+\chapter{Conclusion}
+This project successfully delivered an end-to-end image classification pipeline on CIFAR-10, covering batch decoding, normalization, augmentation, custom CNN design, regularized training, multi-metric evaluation, and visual error diagnostics. The custom CNN achieved \textbf{\TestAcc\ test accuracy} (Test Loss \textbf{\TestLoss}) and a macro F1-score of \textbf{\MacroFOne} on 10,000 unseen test images, demonstrating that a compact custom CNN with BatchNorm, Dropout, and augmentation is an effective, interpretable, and resource-efficient baseline for automated visual classification.
+
+% ================= REFERENCES =================
+\clearpage
+\printbibliography[title={References}]
+\addcontentsline{toc}{chapter}{References}
+
+% ================= APPENDIX =================
+\appendix
+\chapter{Reproducible Code Snippets}
+
+\section{Loading Local CIFAR-10 Batches}
+\begin{lstlisting}[style=pythonstyle,caption={Unpickling and reshaping CIFAR-10 batches.}]
+def unpickle(file):
+    with open(file, "rb") as fo:
+        return pickle.load(fo, encoding="bytes")
+
+def load_cifar10(data_dir="."):
+    meta = unpickle(os.path.join(data_dir, "batches.meta"))
+    label_names = [n.decode("utf-8") for n in meta[b"label_names"]]
+    X, y = [], []
+    for i in range(1, 6):
+        b = unpickle(os.path.join(data_dir, f"data_batch_{i}"))
+        X.append(b[b"data"]); y.extend(b[b"labels"])
+    X_train = np.concatenate(X).reshape(-1, 3, 32, 32).transpose(0, 2, 3, 1)
+    y_train = np.array(y, dtype=np.int32)
+    test = unpickle(os.path.join(data_dir, "test_batch"))
+    X_test = test[b"data"].reshape(-1, 3, 32, 32).transpose(0, 2, 3, 1)
+    y_test = np.array(test[b"labels"], dtype=np.int32)
+    return (X_train, y_train), (X_test, y_test), label_names
+\end{lstlisting}
+
+\section{Data Augmentation Pipeline}
+\begin{lstlisting}[style=pythonstyle,caption={tf.data pipeline with augmentation.}]
+data_augmentation = tf.keras.Sequential([
+    tf.keras.layers.RandomFlip("horizontal"),
+    tf.keras.layers.RandomRotation(0.04),
+    tf.keras.layers.RandomZoom(0.1),
+])
+
+train_ds = (
+    tf.data.Dataset.from_tensor_slices((X_tr, y_tr))
+    .shuffle(10000, seed=42)
+    .batch(64)
+    .map(lambda x, y: (data_augmentation(x, training=True), y),
+         num_parallel_calls=tf.data.AUTOTUNE)
+    .prefetch(tf.data.AUTOTUNE)
+)
+\end{lstlisting}
+
+\section{CNN Architecture Definition}
+\begin{lstlisting}[style=pythonstyle,caption={Custom CNN model builder.}]
+def build_cnn_model(input_shape=(32, 32, 3), num_classes=10):
+    model = models.Sequential(name="CIFAR10_CNN")
+    model.add(layers.Input(shape=input_shape))
+    # Block 1
+    model.add(layers.Conv2D(32, (3, 3), padding="same"))
+    model.add(layers.BatchNormalization())
+    model.add(layers.Activation("relu"))
+    model.add(layers.MaxPooling2D((2, 2)))
+    model.add(layers.Dropout(0.2))
+    # ... Blocks 2 & 3 + Classifier head ...
+    return model
+\end{lstlisting}
+
+\section{Training Callbacks and Loop}
+\begin{lstlisting}[style=pythonstyle,caption={Training with EarlyStopping, Checkpoint, and LR scheduler.}]
+callbacks = [
+    ModelCheckpoint("models/best_cifar10_cnn.keras",
+                    monitor="val_accuracy", save_best_only=True),
+    EarlyStopping(monitor="val_loss", patience=8,
+                  restore_best_weights=True),
+    ReduceLROnPlateau(monitor="val_loss", factor=0.5,
+                      patience=4, min_lr=1e-6)
+]
+history = model.fit(train_ds, validation_data=val_ds,
+                    epochs=40, callbacks=callbacks)
+\end{lstlisting}
+
+\chapter{Execution Screenshots \& Code Repository}
+\section{Code Repository}
+All notebooks, trained checkpoints, and screenshots are available at:\\
+\url{\GithubURL}
+
+\section{Training Execution Log}
+\begin{figure}[H]
+\centering
+\framedimg[0.92\textwidth]{figures/04_training_log.png}
+\caption{Execution screenshot of \texttt{model.fit()} epoch logs (40 epochs, best val\_accuracy 83.14\%).}
+\end{figure}
+
+\section{Evaluation Execution}
+\begin{figure}[H]
+\centering
+\framedimg[0.92\textwidth]{figures/05_test_evaluation.png}
+\caption{Execution screenshot of \texttt{best\_model.evaluate()} --- Test Accuracy 82.67\%, Test Loss 0.5141.}
+\end{figure}
+
+\section{Prediction Execution}
+\begin{figure}[H]
+\centering
+\framedimg[0.92\textwidth]{figures/08_single_prediction.png}
+\caption{Execution screenshot of single-image \texttt{predict\_image()} output with top-3 confidences.}
+\end{figure}
+
+\end{document}

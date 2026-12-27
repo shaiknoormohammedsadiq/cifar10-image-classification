@@ -1,0 +1,623 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% ================= PACKAGES =================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+
+% ================= KLEF COLORS =================
+\definecolor{KLEFMaroon}{HTML}{7A1212}
+\definecolor{KLEFGold}{HTML}{B8860B}
+\definecolor{KLEFGreen}{HTML}{4F772D}
+\definecolor{Charcoal}{HTML}{1F2937}
+\definecolor{SlateGray}{HTML}{64748B}
+\definecolor{LightCream}{HTML}{FCF8F2}
+\definecolor{SoftGray}{HTML}{F1F5F9}
+\definecolor{White}{HTML}{FFFFFF}
+
+% ================= SETUP =================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.55cm, text margin right=0.55cm}
+
+\setbeamertemplate{itemize item}{\color{KLEFMaroon}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{KLEFGold}$\bullet$}
+\setbeamertemplate{enumerate item}{\color{KLEFMaroon}\bfseries\insertenumlabel.}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\setbeamercolor{normal text}{fg=Charcoal,bg=White}
+\setbeamercolor{structure}{fg=KLEFMaroon}
+\setbeamercolor{frametitle}{fg=White,bg=KLEFMaroon}
+\setbeamercolor{title}{fg=KLEFMaroon}
+\setbeamercolor{block title}{fg=White,bg=KLEFMaroon}
+\setbeamercolor{block body}{fg=Charcoal,bg=LightCream}
+\setbeamercolor{block title example}{fg=White,bg=KLEFGreen}
+\setbeamercolor{block body example}{fg=Charcoal,bg=SoftGray}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+
+% ================= TOTAL SLIDES =================
+\newcommand{\TotalSlides}{18}
+
+% ================= FRAMETITLE =================
+\setbeamertemplate{frametitle}{
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.82cm,dp=0.16cm,left=0.55cm,right=0.55cm]{frametitle}
+    \vspace{0.04cm}
+    \begin{minipage}[b]{0.69\linewidth}
+      \large\bfseries\insertframetitle
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.27\linewidth}
+      \raggedleft\scriptsize\color{KLEFGold!50!white}22DS52E1OJ $\cdot$ Live Project
+    \end{minipage}
+  \end{beamercolorbox}
+  {\color{KLEFGold}\rule{\paperwidth}{1.2pt}}
+}
+
+% ================= FOOTLINE =================
+\setbeamertemplate{footline}{
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[wd=0.38\paperwidth,ht=0.42cm,dp=0.16cm,left=0.55cm]{normal text}
+      \tiny\color{KLEFMaroon}\textbf{KLEF} \;|\; \color{SlateGray}DeepVision: CIFAR-10 CNN
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.42\paperwidth,ht=0.42cm,dp=0.16cm,center]{normal text}
+      \tiny\color{SlateGray}MBA Live Project Report (30 Marks)
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.20\paperwidth,ht=0.42cm,dp=0.16cm,right=0.55cm]{normal text}
+      \tiny\color{Charcoal}\textbf{Slide \insertframenumber\ / \TotalSlides}
+    \end{beamercolorbox}%
+  }
+  {\color{KLEFMaroon!50}\rule{\paperwidth}{0.6pt}}
+}
+
+% ================= HELPERS =================
+\newcommand{\figcap}[1]{%
+  \par\vspace{0.05cm}{\centering\scriptsize\color{SlateGray}#1\par}
+}
+
+\newcommand{\kpicard}[3]{%
+  \begin{beamercolorbox}[wd=\dimexpr\linewidth-6pt\relax,sep=3pt,center]{block title}
+    {\fontsize{12}{14}\selectfont\bfseries #1}\\[0.5pt]
+    {\tiny\color{White}#2}\\[0.5pt]
+    {\tiny\color{KLEFGold!40!white}#3}
+  \end{beamercolorbox}
+}
+
+% ================= STUDENT DETAILS (EDIT) =================
+\newcommand{\StudentName}{Shaik Noor Mohammed Sadiq}
+\newcommand{\StudentRoll}{25924080018}
+\newcommand{\GuideName}{Dr. G. Muni NagaMani}
+\newcommand{\GithubDisplay}{github.com/\allowbreak [your-username]/\allowbreak cifar10-image-classification}
+\newcommand{\GithubURL}{https://github.com/[your-username]/cifar10-image-classification}
+
+\begin{document}
+
+% ==========================================================
+% SLIDE 1: TITLE
+% ==========================================================
+\begin{frame}[plain]
+  \vspace*{-0.28cm}
+  \begin{center}
+    \makebox[\textwidth][c]{%
+      \includegraphics[width=\paperwidth]{figures/klef_banner.png}%
+    }\\[0.12cm]
+
+    \makebox[\textwidth][c]{%
+      \colorbox{KLEFMaroon}{%
+        \parbox{\dimexpr\paperwidth-2\fboxsep\relax}{%
+          \centering\color{white}\scriptsize\bfseries
+          CONTINUOUS EVALUATION -- LIVE PROJECT (30 MARKS) \quad$|$\quad COURSE CODE: 22DS52E1OJ%
+        }%
+      }%
+    }\\[0.28cm]
+
+    {\fontsize{26}{30}\selectfont\bfseries\color{KLEFMaroon} DeepVision}\\[0.12cm]
+    {\small\bfseries\color{Charcoal} An End-to-End CNN Framework for Automated Image Classification \& Visual Intelligence}\\[0.1cm]
+    {\scriptsize\itshape\color{SlateGray} Complete Deep Learning Pipeline on CIFAR-10 using TensorFlow \& Keras}\\[0.22cm]
+
+    {\color{KLEFGold}\rule{0.76\textwidth}{0.9pt}}\\[0.2cm]
+
+    {\scriptsize\color{Charcoal}
+      \textbf{Submitted By:} \StudentName \quad$|$\quad
+      \textbf{Roll No:} \StudentRoll\\[0.08cm]
+      \textbf{Faculty Guide:} \GuideName \quad$|$\quad
+      \textbf{Code:} \href{\GithubURL}{\texttt{\GithubDisplay}}
+    }
+  \end{center}
+\end{frame}
+
+% ==========================================================
+% SLIDE 2: AGENDA
+% ==========================================================
+\begin{frame}{Agenda \& Project Roadmap}
+  \footnotesize
+  \begin{minipage}[T]{0.47\linewidth}
+    \begin{block}{01. Foundation}
+      \begin{itemize}
+        \item Problem Statement \& Business Context
+        \item Dataset Overview: CIFAR-10
+        \item Why CIFAR-10?
+        \item End-to-End Pipeline
+      \end{itemize}
+    \end{block}
+    \vspace{0.1cm}
+    \begin{block}{02. Model Engineering}
+      \begin{itemize}
+        \item Preprocessing \& Augmentation
+        \item CNN Architecture \& Math
+        \item Training Setup \& Callbacks
+        \item Training Run \& Curves
+      \end{itemize}
+    \end{block}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.47\linewidth}
+    \begin{block}{03. Evaluation}
+      \begin{itemize}
+        \item Test KPI Snapshot (\textbf{82.67\% Acc})
+        \item Confusion Matrix \& Error Pairs
+        \item Per-Class Accuracy Breakdown
+        \item Correct vs Incorrect Predictions
+      \end{itemize}
+    \end{block}
+    \vspace{0.1cm}
+    \begin{block}{04. Strategy \& Close}
+      \begin{itemize}
+        \item MBA Business Value \& Deployment
+        \item Limitations \& Future Roadmap
+        \item Conclusion \& Q\&A
+      \end{itemize}
+    \end{block}
+  \end{minipage}
+\end{frame}
+
+% ==========================================================
+% SLIDE 3: PROBLEM STATEMENT
+% ==========================================================
+\begin{frame}{Problem Statement \& Motivation}
+  \noindent
+  \begin{minipage}[T]{0.31\linewidth}
+    \kpicard{10}{Object Classes}{Balanced 6,000/class}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.31\linewidth}
+    \kpicard{60,000}{Labeled RGB Images}{45k Tr / 5k Val / 10k Te}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.31\linewidth}
+    \kpicard{82.67\%}{Final Test Accuracy}{Loss = 0.5141}
+  \end{minipage}
+
+  \vspace{0.22cm}
+  \footnotesize
+  \textbf{\color{KLEFMaroon}Core Objective:} Automatically classify $32\times32$ RGB images into 10 mutually exclusive object categories with high accuracy and low compute overhead.
+
+  \vspace{0.08cm}
+  \begin{itemize}
+    \item \textbf{Scale Problem:} Manual visual tagging is slow, costly, and inconsistent.
+    \item \textbf{Business Impact:} Autonomous mobility, retail shelf checks, manufacturing defect detection, healthcare triage.
+    \item \textbf{Challenge:} Low resolution ($32\times32$), intra-class variation, viewpoint and lighting shifts.
+    \item \textbf{Approach:} Custom 3-block CNN from scratch + BatchNorm + Dropout + real-time augmentation.
+  \end{itemize}
+\end{frame}
+
+% ==========================================================
+% SLIDE 4: DATASET OVERVIEW
+% ==========================================================
+\begin{frame}{Dataset Overview -- CIFAR-10}
+  \begin{minipage}[T]{0.39\linewidth}
+    \footnotesize
+    \textbf{\color{KLEFMaroon}Dataset Specifications}
+    \begin{itemize}
+      \item \textbf{Train:} 45,000 (stratified)
+      \item \textbf{Validation:} 5,000
+      \item \textbf{Test:} 10,000 unseen
+      \item \textbf{Format:} Pickle $\to$ $(N,32,32,3)$ RGB
+      \item \textbf{Pixels:} uint8 [0,255] $\to$ float32 [0,1]
+      \item \textbf{Classes (10):} airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck
+    \end{itemize}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.57\linewidth}
+    \includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{figures/01_sample_images.png}
+    \figcap{Figure: One representative sample per CIFAR-10 class.}
+  \end{minipage}
+\end{frame}
+
+% ==========================================================
+% SLIDE 5: WHY CIFAR-10
+% ==========================================================
+\begin{frame}{Why CIFAR-10? (Dataset Evaluation)}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.18}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{>{\bfseries\color{KLEFMaroon}}l l X}
+    \hline
+    \rowcolor{KLEFMaroon}\textcolor{white}{\textbf{Dataset}} & \textcolor{white}{\textbf{Classes / Size}} & \textcolor{white}{\textbf{Suitability for This Project}} \\ \hline
+    MNIST & 10 digits, 28$\times$28 gray & Too easy (~99.7\%), grayscale only \\ \hline
+    Fashion-MNIST & 10 items, 28$\times$28 gray & Clean baseline, less visual depth \\ \hline
+    Cats vs Dogs & 2 classes, ~25k RGB & Binary only; less rich error analysis \\ \hline
+    \rowcolor{LightCream}\textbf{CIFAR-10} & \textbf{10 RGB, 60k, 32$\times$32} & \textbf{Realistic difficulty, vivid visuals, standard benchmark} \\ \hline
+  \end{tabularx}
+  \end{center}
+
+  \vspace{0.15cm}
+  \footnotesize
+  \begin{block}{Why We Chose CIFAR-10}
+    \begin{itemize}
+      \item Custom CNNs get ~50\% while well-designed CNNs reach ~75--85\% $\rightarrow$ meaningful model-improvement story.
+      \item RGB photographs produce engaging sample grids, confusion matrices, and prediction visuals.
+      \item Compact size (~163 MB) allows local training on CPU without cloud GPU dependency.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ==========================================================
+% SLIDE 6: PIPELINE
+% ==========================================================
+\begin{frame}{End-to-End Pipeline}
+  \scriptsize
+  \noindent
+  \begin{minipage}[T]{0.23\linewidth}
+    \begin{block}{1. Data Ingestion}
+      Decode 5 train batches + test batch from pickle to NumPy RGB arrays.
+    \end{block}
+    \vspace{0.08cm}
+    \begin{block}{2. EDA}
+      Verify class balance, pixel range, sample grid visualizations.
+    \end{block}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.23\linewidth}
+    \begin{block}{3. Preprocessing}
+      Scale [0,255]$\to$[0,1], stratified 45k/5k split, tf.data batching.
+    \end{block}
+    \vspace{0.08cm}
+    \begin{block}{4. Augmentation}
+      On-the-fly flip, rotation ($\pm14^\circ$), zoom ($\pm10\%$) on training set only.
+    \end{block}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.23\linewidth}
+    \begin{block}{5. CNN Model}
+      3 Conv blocks + BatchNorm + ReLU + MaxPool + Dropout + Dense head.
+    \end{block}
+    \vspace{0.08cm}
+    \begin{block}{6. Training}
+      Adam, EarlyStopping, ModelCheckpoint, ReduceLROnPlateau (40 epochs).
+    \end{block}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.23\linewidth}
+    \begin{block}{7. Evaluation}
+      Test Accuracy, Macro F1, Confusion Matrix, per-class error analysis.
+    \end{block}
+    \vspace{0.08cm}
+    \begin{block}{8. Inference}
+      \texttt{predict\_image()} with confidence scores \& top-3 predictions.
+    \end{block}
+  \end{minipage}
+\end{frame}
+
+% ==========================================================
+% SLIDE 7: PREPROCESSING
+% ==========================================================
+\begin{frame}{Data Engineering \& Preprocessing Strategy}
+  \small
+  \begin{itemize}
+    \item \textbf{Pixel Normalization:} uint8 $[0,255] \rightarrow$ float32 $[0.0,1.0]$ using $x_{\text{norm}} = x/255.0$.
+    \item \textbf{Stratified Split:} 45,000 Train / 5,000 Validation (\texttt{random\_state=42}) preserves 10-class ratios.
+    \item \textbf{Label Encoding:} Integer labels $0$--$9$ with sparse categorical cross-entropy (no one-hot overhead).
+    \item \textbf{Efficient Input Pipeline:}
+      \begin{itemize}
+        \item Shuffle buffer = 10,000 $\rightarrow$ Batch size = 64
+        \item On-the-fly augmentation map + \texttt{AUTOTUNE} prefetching
+      \end{itemize}
+    \item \textbf{Leakage Prevention:} Validation and Test sets are never augmented.
+  \end{itemize}
+
+  \vspace{0.18cm}
+  \begin{block}{Data Pipeline Summary}
+    \centering
+    \small
+    \texttt{Raw Pickle} $\;\longrightarrow\;$ \texttt{Reshape (N,32,32,3)} $\;\longrightarrow\;$ \texttt{/255.0} $\;\longrightarrow\;$ \texttt{Stratified Split} $\;\longrightarrow\;$ \texttt{tf.data}
+  \end{block}
+\end{frame}
+
+% ==========================================================
+% SLIDE 8: AUGMENTATION
+% ==========================================================
+\begin{frame}{Data Augmentation}
+  \begin{minipage}[T]{0.33\linewidth}
+    \footnotesize
+    \begin{block}{Techniques Applied}
+      \begin{itemize}
+        \item Random Horizontal Flip
+        \item Random Rotation ($\pm0.04$ rad $\approx \pm14^\circ$)
+        \item Random Zoom ($\pm10\%$)
+      \end{itemize}
+    \end{block}
+    \vspace{0.1cm}
+    \begin{block}{Why It Matters}
+      \begin{itemize}
+        \item Increases training diversity without new labels.
+        \item Forces invariance to position, orientation, scale.
+        \item Reduces overfitting on 45k small images.
+      \end{itemize}
+    \end{block}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.63\linewidth}
+    \includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{figures/02_data_augmentation.png}
+    \figcap{Figure: Original image (left) and 4 randomly augmented versions.}
+  \end{minipage}
+\end{frame}
+
+% ==========================================================
+% SLIDE 9: CNN ARCHITECTURE
+% ==========================================================
+\begin{frame}{CNN Architecture \& Equations}
+  \begin{minipage}[T]{0.53\linewidth}
+    \scriptsize
+    \begin{block}{3-Block Custom CNN ($\approx$690k Parameters)}
+      \begin{itemize}
+        \item \textbf{Input:} $32\times32\times3$
+        \item \textbf{Block 1:} Conv32 $\to$ BN $\to$ ReLU $\to$ Conv32 $\to$ BN $\to$ ReLU $\to$ MaxPool $\to$ Dropout(0.2)
+        \item \textbf{Block 2:} Conv64 $\to$ BN $\to$ ReLU $\to$ Conv64 $\to$ BN $\to$ ReLU $\to$ MaxPool $\to$ Dropout(0.3)
+        \item \textbf{Block 3:} Conv128 $\to$ BN $\to$ ReLU $\to$ MaxPool $\to$ Dropout(0.4)
+        \item \textbf{Head:} Flatten $\to$ Dense(256)+ReLU $\to$ Dropout(0.5) $\to$ Dense(10, Softmax)
+      \end{itemize}
+    \end{block}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.43\linewidth}
+    \scriptsize
+    \begin{block}{Key Equations}
+      \textbf{Conv output size:}\vspace{-0.15cm}
+      \[
+      \resizebox{0.95\linewidth}{!}{$\displaystyle H_{out}=\left\lfloor\frac{H_{in}-k+2P}{S}\right\rfloor+1$}
+      \]
+      \textbf{Softmax:}\vspace{-0.15cm}
+      \[
+      \resizebox{0.85\linewidth}{!}{$\displaystyle \sigma(z)_j=\frac{e^{z_j}}{\sum_{c=1}^{10}e^{z_c}}$}
+      \]
+      \textbf{Sparse Cross-Entropy:}\vspace{-0.15cm}
+      \[
+      \resizebox{0.95\linewidth}{!}{$\displaystyle \mathcal{L}=-\frac{1}{N}\sum_{i=1}^{N}\log\sigma(z^{(i)})_{y^{(i)}}$}
+      \]
+    \end{block}
+  \end{minipage}
+\end{frame}
+
+% ==========================================================
+% SLIDE 10: TRAINING SETUP
+% ==========================================================
+\begin{frame}{Training Configuration \& Callbacks}
+  \begin{minipage}[T]{0.47\linewidth}
+    \small
+    \begin{block}{Hyperparameters}
+      \begin{itemize}
+        \item \textbf{Optimizer:} Adam ($\eta_0=10^{-3}$)
+        \item \textbf{Loss:} Sparse Categorical CE
+        \item \textbf{Batch Size:} 64
+        \item \textbf{Max Epochs:} 40
+        \item \textbf{Epochs Trained:} 40
+      \end{itemize}
+    \end{block}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.47\linewidth}
+    \small
+    \begin{block}{Smart Callbacks}
+      \begin{itemize}
+        \item \textbf{ModelCheckpoint:} saves best model by \texttt{val\_accuracy}
+        \item \textbf{EarlyStopping:} patience = 8 on \texttt{val\_loss}, restores best weights
+        \item \textbf{ReduceLROnPlateau:} factor = 0.5, patience = 4, min\_lr = $10^{-6}$
+      \end{itemize}
+    \end{block}
+  \end{minipage}
+
+  \vspace{0.25cm}
+  \begin{block}{Best Checkpoint Saved}
+    \centering\small
+    \texttt{models/best\_cifar10\_cnn.keras} \quad$|$\quad \textbf{Best Validation Accuracy: 83.14\%}
+  \end{block}
+\end{frame}
+
+% ==========================================================
+% SLIDE 11: TRAINING LOG
+% ==========================================================
+\begin{frame}{Training Execution Log}
+  \begin{center}
+    \includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{figures/04_training_log.png}
+    \figcap{Execution screenshot: 40 epochs, best val\_accuracy = 83.14\%, checkpoints saved on improvement.}
+  \end{center}
+\end{frame}
+
+% ==========================================================
+% SLIDE 12: TRAINING CURVES
+% ==========================================================
+\begin{frame}{Training vs Validation Curves}
+  \begin{center}
+    \includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{figures/04_training_curves.png}
+    \figcap{Smooth convergence: train loss drops from ~1.86 to ~0.59; validation stabilizes with LR reductions.}
+  \end{center}
+\end{frame}
+
+% ==========================================================
+% SLIDE 13: TEST EVALUATION
+% ==========================================================
+\begin{frame}{Test Set Evaluation -- Key Metrics}
+  \begin{minipage}[T]{0.30\linewidth}
+    \kpicard{82.67\%}{Test Accuracy}{10,000 unseen images}
+    \vspace{0.1cm}
+    \kpicard{0.5141}{Test Loss}{Sparse Cross-Entropy}
+    \vspace{0.1cm}
+    \kpicard{82.68\%}{Macro F1-Score}{Balanced across 10 classes}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.66\linewidth}
+    \includegraphics[width=\linewidth,height=3.1cm,keepaspectratio]{figures/05_test_evaluation.png}
+    \vspace{0.05cm}
+    \scriptsize
+    \begin{block}{Evaluation Summary}
+      \begin{itemize}
+        \item Model generalizes from 83.14\% validation to \textbf{82.67\% test accuracy} (minimal overfitting gap).
+        \item Strong macro metrics confirm balanced performance across all 10 classes.
+        \item Top classes: automobile (94.5\%), frog (94.3\%), truck (90.9\%).
+      \end{itemize}
+    \end{block}
+  \end{minipage}
+\end{frame}
+
+% ==========================================================
+% SLIDE 14: CONFUSION MATRIX
+% ==========================================================
+\begin{frame}{Confusion Matrix \& Error Analysis}
+  \begin{minipage}[T]{0.54\linewidth}
+    \includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{figures/06_confusion_matrix.png}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.42\linewidth}
+    \scriptsize
+    \begin{block}{Top Confusions (True $\to$ Pred)}
+      \begin{tabular}{@{}lc@{}}
+        cat $\to$ frog & 12\% \\
+        dog $\to$ cat & 12\% \\
+        cat $\to$ dog & 10\% \\
+        bird $\to$ frog & 10\% \\
+        deer $\to$ frog & 9\% \\
+        truck $\to$ automobile & 5\% \\
+      \end{tabular}
+    \end{block}
+    \vspace{0.1cm}
+    \begin{block}{Why These Errors Happen}
+      \begin{itemize}
+        \item Shared textures/shapes at $32\times32$ (cat/dog/frog).
+        \item Four-legged animal silhouettes (deer/dog/horse).
+        \item Similar vehicle geometry (truck/automobile).
+      \end{itemize}
+    \end{block}
+  \end{minipage}
+\end{frame}
+
+% ==========================================================
+% SLIDE 15: PER-CLASS ACCURACY
+% ==========================================================
+\begin{frame}{Per-Class Test Accuracy Breakdown}
+  \begin{minipage}[T]{0.57\linewidth}
+    \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figures/07_per_class_accuracy.png}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.39\linewidth}
+    \scriptsize
+    \begin{block}{Strongest Classes}
+      automobile (94.5\%), frog (94.3\%), truck (90.9\%), ship (90.6\%), horse (90.1\%), airplane (83.9\%).
+    \end{block}
+    \vspace{0.1cm}
+    \begin{block}{Weakest Classes}
+      cat (62.6\%), bird (68.4\%), dog (69.9\%), deer (81.5\%). Natural objects have high visual variance.
+    \end{block}
+    \vspace{0.1cm}
+    \begin{block}{MBA Insight}
+      Route low-confidence natural-object classes to human-in-the-loop review for higher reliability.
+    \end{block}
+  \end{minipage}
+\end{frame}
+
+% ==========================================================
+% SLIDE 16: QUALITATIVE PREDICTIONS
+% ==========================================================
+\begin{frame}{Qualitative Predictions: Correct vs Wrong}
+  \begin{minipage}[T]{0.48\linewidth}
+    \begin{block}{Correct Predictions (Green)}
+      \centering
+      \includegraphics[width=\linewidth,height=3.7cm,keepaspectratio]{figures/08_correct_predictions.png}
+    \end{block}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.48\linewidth}
+    \begin{block}{Incorrect Predictions (Red)}
+      \centering
+      \includegraphics[width=\linewidth,height=3.7cm,keepaspectratio]{figures/08_incorrect_predictions.png}
+    \end{block}
+  \end{minipage}
+
+  \vspace{0.15cm}
+  \centering\scriptsize\color{SlateGray}
+  Predictions show class label + confidence score; errors highlight semantic ambiguity at $32\times32$ resolution.
+\end{frame}
+
+% ==========================================================
+% SLIDE 17: DISCUSSION
+% ==========================================================
+\begin{frame}{Discussion, Limitations \& Business Value}
+  \begin{minipage}[T]{0.48\linewidth}
+    \scriptsize
+    \begin{block}{What Worked}
+      \begin{itemize}
+        \item BatchNorm + Dropout stabilized training and delayed overfitting.
+        \item On-the-fly augmentation improved generalization.
+        \item ReduceLROnPlateau refined accuracy in later epochs.
+      \end{itemize}
+    \end{block}
+    \vspace{0.1cm}
+    \begin{block}{Limitations}
+      \begin{itemize}
+        \item $32\times32$ resolution loses fine detail.
+        \item From-scratch CNN vs modern pretrained backbones.
+        \item Single train/val split (no k-fold).
+      \end{itemize}
+    \end{block}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.48\linewidth}
+    \scriptsize
+    \begin{block}{Managerial / MBA Value}
+      \begin{itemize}
+        \item High-volume visual tagging at near-zero marginal inference cost.
+        \item Lightweight ($\approx$690k params) runs on CPU edge devices.
+        \item Reproducible pipeline supports audit, governance, and retraining.
+      \end{itemize}
+    \end{block}
+    \vspace{0.1cm}
+    \begin{block}{Future Roadmap}
+      \begin{itemize}
+        \item Transfer learning: ResNet-50, MobileNetV2, EfficientNet.
+        \item Grad-CAM visual explanations for trust.
+        \item Streamlit/Flask web demo + batch upload API.
+      \end{itemize}
+    \end{block}
+  \end{minipage}
+\end{frame}
+
+% ==========================================================
+% SLIDE 18: CONCLUSION
+% ==========================================================
+\begin{frame}{Conclusion, Repository \& Q\&A}
+  \begin{block}{Project Summary}
+    \small
+    Built an end-to-end CIFAR-10 image classification pipeline achieving \textbf{82.67\% test accuracy} and \textbf{82.68\% macro F1-score} with a compact custom 3-block CNN, BatchNorm, Dropout, and real-time augmentation.
+  \end{block}
+
+  \vspace{0.15cm}
+  \begin{minipage}[T]{0.47\linewidth}
+    \scriptsize
+    \begin{block}{Deliverables}
+      \begin{itemize}
+        \item Notebook: \texttt{CIFAR10\_Image\_Classification.ipynb}
+        \item Trained Model: \texttt{final\_output/cifar10\_cnn\_best.keras}
+        \item Screenshots + Evaluation Artifacts
+        \item LaTeX Report PDF + Beamer Presentation
+      \end{itemize}
+    \end{block}
+  \end{minipage}\hfill
+  \begin{minipage}[T]{0.47\linewidth}
+    \begin{block}{Code Repository}
+      \centering\footnotesize
+      \href{\GithubURL}{\texttt{\GithubDisplay}}\\[3pt]
+      {\scriptsize\color{SlateGray}Course: 22DS52E1OJ Live Project (30 Marks)}
+    \end{block}
+  \end{minipage}
+
+  \vfill
+  \begin{center}
+    {\Large\bfseries\color{KLEFMaroon} Thank You! \; Questions?}
+  \end{center}
+\end{frame}
+
+\end{document}

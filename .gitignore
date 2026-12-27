@@ -1,0 +1,34 @@
+# Virtual environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Raw CIFAR-10 dataset batches (large binary files — not needed on GitHub)
+data_batch_1
+data_batch_2
+data_batch_3
+data_batch_4
+data_batch_5
+test_batch
+batches.meta
+readme.html
+
+# LaTeX build artifacts (keep source .tex and final PDFs if desired)
+latex_report/*.aux
+latex_report/*.log
+latex_report/*.out
+latex_report/*.toc
+latex_report/*.lof
+latex_report/*.lot
+latex_report/*.bbl
+latex_report/*.bcf
+latex_report/*.blg
+latex_report/*.run.xml
+latex_report/*.synctex.gz
+latex_report/*.fls
+latex_report/*.fdb_latexmk
+
+# OS files
+.DS_Store
+Thumbs.db
